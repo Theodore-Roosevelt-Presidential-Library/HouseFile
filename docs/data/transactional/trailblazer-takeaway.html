@@ -104,8 +104,31 @@
       .cta-link {
         white-space: normal !important;
       }
+
+      .photo-tile {
+        width: 50% !important;
+        max-width: 50% !important;
+      }
+
+      .photo-img {
+        width: 100% !important;
+        height: auto !important;
+      }
     }
   </style>
+
+  <!-- Keep the variable-length body in normal document flow in classic Outlook. -->
+  <!--[if mso]>
+  <style type="text/css">
+    .paper-panel { background-image: none !important; }
+    .outlook-photo-grid .photo-tile {
+      display: block !important;
+      width: 178px !important;
+      max-width: 178px !important;
+      padding: 0 !important;
+    }
+  </style>
+  <![endif]-->
 </head>
 
 <body id="email-body" style="margin:0; padding:0; background-color:#212824;">
@@ -150,13 +173,7 @@
                 style="background-color:#efe0c3 !important; background-image:url('https://takeaways.trlibrary.com/email-assets/seamless-paper-texture-v1.png'); background-repeat:repeat; background-position:center top;"
               >
 
-                <!-- Outlook desktop tiled background fallback -->
-                <!--[if gte mso 9]>
-                <v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:640px;">
-                  <v:fill type="tile" src="https://takeaways.trlibrary.com/email-assets/seamless-paper-texture-v1.png" color="#efe0c3" />
-                  <v:textbox inset="0,0,0,0">
-                <![endif]-->
-
+                <!-- No VML textbox: the optional sections must be free to grow. -->
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                   <tr>
                     <td class="body-padding" style="padding:40px 52px 48px 52px;">
@@ -246,23 +263,51 @@
                         </tr>
                         <tr>
                           <td style="padding:12px 0 0 0; font-size:0;">
+                            <!-- Outlook rows support the museum's maximum of seven photos. -->
+                            <!--[if mso]>
+                            <table role="presentation" class="outlook-photo-grid" width="534" cellpadding="0" cellspacing="0" border="0" style="width:534px; table-layout:fixed;">
+                            <tr>
+                            <![endif]-->
                             {{#each photos}}
-                            <div class="link-tile" style="display:inline-block; width:49%; max-width:49%; vertical-align:top; padding:0 8px 11px 0; box-sizing:border-box;">
+                            <!--[if mso]>
+                            {{#equals @index 3}}</tr><tr>{{/equals}}
+                            {{#equals @index 6}}</tr><tr>{{/equals}}
+                            <td width="178" valign="top" style="width:178px; padding:0 0 18px 0;">
+                            <![endif]-->
+                            <div class="photo-tile" style="display:inline-block; width:33.33%; max-width:33.33%; vertical-align:top; padding:0 0 18px 0; box-sizing:border-box;">
                               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                                 <tr>
-                                  <td class="link-arrow" width="20" valign="top"
-                                    style="width:20px; font-family:Georgia, 'Times New Roman', serif; font-size:15px; line-height:22px; color:#8b5f36 !important; mso-color-alt:auto; mso-style-textfill-fill-color:#8b5f36; padding:0 4px 0 0;">
-                                    &#10140;</td>
-                                  <td valign="top" class="serif link-text"
-                                    style="font-family:Georgia, 'Times New Roman', serif; font-size:16px; line-height:22px; color:#1f1c16 !important; mso-color-alt:auto; mso-style-textfill-fill-color:#1f1c16;">
-                                    <a href="{{url}}"
-                                      style="color:#1f1c16 !important; mso-color-alt:auto; mso-style-textfill-fill-color:#1f1c16; text-decoration:underline;">{{title}}</a>
+                                  <td align="center" style="padding:0 6px;">
+                                    <a href="{{url}}" style="text-decoration:none; border:0; outline:none;">
+                                      <img class="photo-img" src="{{#if thumbnailUrl}}{{thumbnailUrl}}{{else}}{{url}}{{/if}}" width="160" alt="{{title}}"
+                                        style="display:block; width:160px; max-width:100%; height:auto; border:1px solid #b7a986; outline:none; text-decoration:none; color:#1f1c16; font-family:Georgia, 'Times New Roman', serif; font-size:13px; line-height:18px;">
+                                    </a>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td align="center" class="serif link-text"
+                                    style="font-family:Georgia, 'Times New Roman', serif; font-size:14px; line-height:19px; color:#1f1c16 !important; mso-color-alt:auto; mso-style-textfill-fill-color:#1f1c16; padding:8px 6px 0 6px;">
+                                    <a href="{{url}}" style="color:#1f1c16 !important; mso-color-alt:auto; mso-style-textfill-fill-color:#1f1c16; text-decoration:underline;">{{title}}</a>
                                   </td>
                                 </tr>
                               </table>
                             </div>
+                            <!--[if mso]>
+                            </td>
+                            {{#if @last}}
+                            {{#equals @index 0}}<td width="178" style="width:178px;">&nbsp;</td><td width="178" style="width:178px;">&nbsp;</td>{{/equals}}
+                            {{#equals @index 1}}<td width="178" style="width:178px;">&nbsp;</td>{{/equals}}
+                            {{#equals @index 3}}<td width="178" style="width:178px;">&nbsp;</td><td width="178" style="width:178px;">&nbsp;</td>{{/equals}}
+                            {{#equals @index 4}}<td width="178" style="width:178px;">&nbsp;</td>{{/equals}}
+                            {{#equals @index 6}}<td width="178" style="width:178px;">&nbsp;</td><td width="178" style="width:178px;">&nbsp;</td>{{/equals}}
+                            {{/if}}
+                            <![endif]-->
                             {{/each}}
-                        
+                            <!--[if mso]>
+                            </tr>
+                            </table>
+                            <![endif]-->
+
                           </td>
                         </tr>
                       </table>
@@ -362,11 +407,6 @@
                     </td>
                   </tr>
                 </table>
-
-                <!--[if gte mso 9]>
-                  </v:textbox>
-                </v:rect>
-                <![endif]-->
 
               </td>
             </tr>

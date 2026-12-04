@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T11:31:12+00:00",
+ "generated_at": "2026-12-04T11:27:10+00:00",
  "source": "sendgrid",
  "samples": {
   "common": {
@@ -181,10 +181,10 @@
     "value": "After",
     "note": "the visit"
    },
-   "version_name": "v1.3-20261002-expiry",
+   "version_name": "v1.4-20261002-photogrid",
    "editor": "code",
    "subject": "{{subject}}",
-   "updated_at": "2026-10-02 18:59:54",
+   "updated_at": "2026-12-03 13:16:13",
    "html": "data/transactional/trailblazer-takeaway.html",
    "other_versions": 5
   }
